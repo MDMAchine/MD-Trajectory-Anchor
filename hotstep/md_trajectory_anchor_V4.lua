@@ -708,7 +708,7 @@ function step(xt, vt, t_curr, t_prev, n)
     -- SNR-adaptive EMA: lb_w = lb_lambda * (sigma_ratio ^ lb_snr_power)
     -- Blends current output toward previous step output.
     -- Heavy at high sigma (structure coherence), zero at sigma=0 (preserve detail).
-    -- Pattern from MD PingPong. arXiv:2602.09449.
+    -- Reference: arXiv:2602.09449.
     if f_lookback and past_warmup and _has_prev then
         local lb_w = lb_lambda * (sigma_ratio ^ lb_snr_power)
         if lb_w > 1e-6 then
@@ -721,8 +721,7 @@ function step(xt, vt, t_curr, t_prev, n)
     -- ── 11. RMS Servo ─────────────────────────────────────────────────────────
     -- Downward-only RMS ceiling: fires only when cur_rms > rms_target.
     -- Target descends from rms_target_max (high sigma) to rms_target_min (low sigma).
-    -- Curve: target = min + sigma_ratio^0.6 * (max - min)  (from PingPong).
-    -- Pattern from MD PingPong.
+    -- Curve: target = min + sigma_ratio^0.6 * (max - min).
     if f_rms then
         local rms_target = rms_tgt_min + (sigma_ratio ^ 0.6) * (rms_tgt_max - rms_tgt_min)
         local cur_rms    = rms(_out_buf, n)

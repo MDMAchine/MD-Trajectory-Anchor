@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "md-trajectory-anchor"
+version = "4.0.0"
+description = "Stateful latent path stabilizer for diffusion and flow-matching ODE/SDE trajectories (Lua, C++20, Python/ComfyUI)."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Alexander Allan (MDMAchine)" },
+]
+
+[project.urls]
+Homepage = "https://mdmachine.audio"
+
+[tool.comfy]
+PublisherId = "mdmachine"
+DisplayName = "MD Trajectory Anchor V4"
+Icon = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

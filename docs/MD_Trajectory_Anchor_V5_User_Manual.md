@@ -1,6 +1,6 @@
 # MD Trajectory Anchor — User Manual
 ## MDMAchine | A&E Concepts | GPL v3
-### Plugin Version: V5 | Internal Version: v5.0
+### Plugin Version: V5 | Engine Version: v5.0
 
 ---
 
@@ -142,7 +142,7 @@ The solver automatically scales alpha down when the latent has low entropy (alre
 
 **What:** Blends the current step output toward the previous step output, weighted by sigma. Heavy smoothing at high sigma (early steps, structure phase), fading to zero at low sigma (detail phase).
 
-**Why:** Suppresses ODE manifold shearing — the technical root cause of the "metallic twinge" artifact in flow-matching audio. Same mechanism used in STORM internally.
+**Why:** Suppresses ODE manifold shearing — the technical root cause of the "metallic twinge" artifact in flow-matching audio. Same mechanism used in STORM under the hood.
 
 **Look-Back Lambda** (before V5 auto-scaling):
 - 0.15 = gentle (default)
