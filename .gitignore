@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.rar
+*.zip
+*.7z
+_archive/
+Thumbs.db
+.DS_Store
+*_INTERNAL*
+*_Internal_Reference.md
+*_REPO_INVENTORY.md
+nag_core.py
+scan_repo.py
+baks/
+testing/
